@@ -1,0 +1,9 @@
+{
+  "name": "JEET _e_A - JEE Coach",
+  "short_name": "JEET _e_A",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "Personal JEE study coach and daily progress tracker"
+}

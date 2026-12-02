@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="JEET _e_A — your personal JEE study coach">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JEET _e_A | JEE Coach</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--txt:#f3f6ff;--muted:#9aa9c2;--blue:#4d8dff;--cyan:#56d6e8;--green:#35c98a;--gold:#f5c45d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142542 0,#080d18 48%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:20px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800}.date{color:var(--muted);font-size:12px}
+h1{font-size:30px;letter-spacing:-1px;margin:5px 0 2px}.sub{color:var(--muted);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card,.panel{background:linear-gradient(145deg,#142039,#0f1727);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 10px 30px #0003}
+.metric{font-size:25px;font-weight:800}.label{font-size:11px;color:var(--muted);margin-top:3px}
+.panel{margin-top:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.progress{height:9px;background:#25334b;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+.row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #263650}.row:last-child{border:0}.row input{width:19px;height:19px;accent-color:var(--green)}.task{flex:1}.task strong{display:block}.task small{display:block;color:var(--muted);margin-top:3px}.tag{font-size:11px;color:#b8d2ff;background:#1b3153;padding:5px 8px;border-radius:9px;white-space:nowrap}
+button,select,input[type=text]{font:inherit}button{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#23334e;color:#dce8ff;border:1px solid #344966}button:active{transform:scale(.98)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.timer{font-size:38px;font-weight:800;letter-spacing:1px;text-align:center;margin:12px 0}.center{text-align:center}
+select,input[type=text]{background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}
+textarea{width:100%;min-height:76px;background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;resize:vertical}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#2b2618;color:#f5dfaa;border-radius:8px;font-size:12px;margin-top:12px}
+@media(max-width:430px){.wrap{padding:16px 12px 36px}.metric{font-size:22px}.card{padding:12px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">PERSONAL JEE COMMAND CENTRE</div><div class="date" id="today"></div></div>
+  <h1>JEET _e_A</h1><p class="sub">Your discipline. Your progress. Your JEE journey.</p>
+
+  <div class="cards">
+    <div class="card"><div class="metric">13h</div><div class="label">DAILY STUDY TARGET</div></div>
+    <div class="card"><div class="metric">6h</div><div class="label">SLEEP · 11 PM–5 AM</div></div>
+    <div class="card"><div class="metric" id="doneMetric">0/7</div><div class="label">SESSIONS DONE</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Today's progress</h2><strong id="percent">0%</strong></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="muted" id="progressText">13 study hours planned · 0 hours completed</div>
+  </section>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Daily timetable</h2><span class="muted">Tick when finished</span></div>
+    <div id="schedule"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Focus timer</h2><span class="muted">Stay with one task</span></div>
+    <div class="center"><select id="focusSubject"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Revision</option></select></div>
+    <div class="timer" id="timer">25:00</div>
+    <div class="actions"><button id="start">Start</button><button class="secondary" id="pause">Pause</button><button class="secondary" id="reset">Reset</button></div>
+    <p class="muted center" id="timerStatus">25-minute focus session</p>
+  </section>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Daily targets & notes</h2><span class="muted">Saved on this device</span></div>
+    <input type="text" id="goal" placeholder="Today's main target (e.g. Finish NLM)">
+    <div style="height:9px"></div>
+    <textarea id="notes" placeholder="Write doubts, weak topics or what to revise..."></textarea>
+    <div style="height:10px"></div>
+    <button class="secondary" id="saveNotes" style="width:100%">Save today's notes</button>
+    <p class="muted" id="saveStatus"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Study reminders</h2><span class="muted">Browser permission required</span></div>
+    <p class="muted">Enable notifications to receive a reminder when you open the app. Reliable background alarms require an installed app wrapper or supported PWA setup.</p>
+    <button id="notify" class="secondary" style="width:100%">Enable notifications</button>
+    <p class="muted" id="notifyStatus"></p>
+  </section>
+
+  <div class="notice">Healthy consistency matters. If you feel exhausted, take a proper break and protect your sleep. The 13-hour target is a plan, not a reason to ignore your health.</div>
+  <footer>JEET _e_A · JEE COACH · Version 1.0</footer>
+</div>
+<script>
+const sessions=[
+ {id:'m1',time:'5:30–7:30 AM',name:'Mathematics',detail:'Theory + worked examples',hours:2},
+ {id:'p1',time:'8:00–10:00 AM',name:'Physics',detail:'Theory + concepts',hours:2},
+ {id:'c1',time:'10:30 AM–12:30 PM',name:'Chemistry',detail:'Theory + notes',hours:2},
+ {id:'m2',time:'1:30–3:30 PM',name:'Maths practice',detail:'JEE questions + PYQs',hours:2},
+ {id:'p2',time:'4:00–6:00 PM',name:'Physics practice',detail:'Numericals + PYQs',hours:2},
+ {id:'c2',time:'6:30–8:30 PM',name:'Chemistry practice',detail:'MCQs + PYQs',hours:2},
+ {id:'r',time:'9:30–10:30 PM',name:'Daily revision',detail:'Revise all three subjects',hours:1}
+];
+const key='jeeta_'+new Date().toLocaleDateString('en-CA');
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+if(!data.done)data.done=[];
+function render(){
+ const root=document.getElementById('schedule');root.innerHTML='';
+ sessions.forEach(s=>{
+  const row=document.createElement('label');row.className='row';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=data.done.includes(s.id);
+  cb.addEventListener('change',()=>{data.done=cb.checked?[...data.done,s.id]:data.done.filter(x=>x!==s.id);persist();render()});
+  const task=document.createElement('span');task.className='task';
+  const strong=document.createElement('strong');strong.textContent=s.name;
+  const small=document.createElement('small');small.textContent=s.time+' · '+s.detail;
+  task.append(strong,small);
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=s.hours+' hour'+(s.hours>1?'s':'');
+  row.append(cb,task,tag);root.append(row);
+ });
+ const hours=sessions.filter(s=>data.done.includes(s.id)).reduce((a,s)=>a+s.hours,0);
+ const pct=Math.round(data.done.length/7*100);
+ document.getElementById('doneMetric').textContent=data.done.length+'/7';
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('progressText').textContent='13 study hours planned · '+hours+' hours completed';
+}
+function persist(){localStorage.setItem(key,JSON.stringify(data))}
+render();
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+document.getElementById('goal').value=localStorage.getItem('jeeta_goal_'+key)||'';
+document.getElementById('notes').value=localStorage.getItem('jeeta_notes_'+key)||'';
+document.getElementById('saveNotes').onclick=()=>{localStorage.setItem('jeeta_goal_'+key,document.getElementById('goal').value);localStorage.setItem('jeeta_notes_'+key,document.getElementById('notes').value);document.getElementById('saveStatus').textContent='Saved on this device.'};
+let remaining=1500,interval=null;
+function showTimer(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.getElementById('start').onclick=()=>{if(interval)return;document.getElementById('timerStatus').textContent='Focus: '+document.getElementById('focusSubject').value;interval=setInterval(()=>{remaining--;showTimer();if(remaining<=0){clearInterval(interval);interval=null;document.getElementById('timerStatus').textContent='Session complete. Take a short break.';if('Notification'in window&&Notification.permission==='granted')new Notification('JEET _e_A',{body:'Focus session complete. Take a short break.'});}},1000)};
+document.getElementById('pause').onclick=()=>{clearInterval(interval);interval=null;document.getElementById('timerStatus').textContent='Timer paused'};
+document.getElementById('reset').onclick=()=>{clearInterval(interval);interval=null;remaining=1500;showTimer();document.getElementById('timerStatus').textContent='25-minute focus session'};
+document.getElementById('notify').onclick=async()=>{if(!('Notification'in window)){document.getElementById('notifyStatus').textContent='Notifications are not supported in this browser.';return}const p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent=p==='granted'?'Notifications enabled for supported app events.':'Permission not granted.'};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
